@@ -116,7 +116,11 @@
         return;
       }
 
-      window.location.href = "admin.html";
+      const destination = new URL("/admin.html", window.location.origin);
+      destination.search = window.location.search;
+      destination.searchParams.delete("error");
+      destination.hash = window.location.hash;
+      window.location.replace(destination);
     });
   </script>
 </body>
