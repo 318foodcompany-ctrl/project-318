@@ -1,6 +1,8 @@
 {
+  "redirects": [
+    { "source": "/admin.html", "destination": "/owner-entry.html", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/admin.html", "destination": "/owner-entry.html" },
     { "source": "/media/:id", "destination": "/api/public-content?route=website-media&id=:id" },
     { "source": "/pages/:slug", "destination": "/api/public-content?route=landing-page&slug=:slug" },
     { "source": "/api/admin-marketing-analytics", "destination": "/api/admin-marketing?route=analytics" },
