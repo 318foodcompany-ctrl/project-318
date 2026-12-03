@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/admin.html", "destination": "/owner-entry.html", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/media/:id", "destination": "/api/public-content?route=website-media&id=:id" },
     { "source": "/pages/:slug", "destination": "/api/public-content?route=landing-page&slug=:slug" },
@@ -29,6 +32,13 @@
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
         { "key": "X-Permitted-Cross-Domain-Policies", "value": "none" },
         { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+      ]
+    },
+    {
+      "source": "/(admin|owner-entry).html",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, noarchive" }
       ]
     },
     {
