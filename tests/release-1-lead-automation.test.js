@@ -197,6 +197,28 @@ test("provider absence and timeout return safe retry states without secrets", as
   assert.doesNotMatch(JSON.stringify(timeout), /never-log-this/);
 });
 
+test("Resend accepts a single plain or named sender and preserves the configured name", async () => {
+  const environment = { TRANSACTIONAL_EMAIL_PROVIDER: "resend", RESEND_API_KEY: "test-only" };
+  for (const from of ["quotes@example.test", "318 Food Co. <quotes@example.test>", '"Catering, 318" <quotes@example.test>']) {
+    const configuration = email.emailConfiguration({ ...environment, TRANSACTIONAL_EMAIL_FROM: from });
+    assert.equal(configuration.mode, "send");
+    const result = await email.sendTransactionalEmail({
+      to: "recipient@example.test", subject: "Fixture", text: "Fixture", messageKey: "sender-test"
+    }, {
+      configuration,
+      fetchImpl: async (_url, options) => {
+        assert.equal(JSON.parse(options.body).from, from);
+        return Response.json({ id: "fixture" });
+      }
+    });
+    assert.equal(result.status, "accepted");
+  }
+  for (const from of ["", "318 Food Co. <bad-address>", "<quotes@example.test>", "a@example.test,b@example.test",
+    "a@example.test;other", "318 <a@example.test>, 319 <b@example.test>", "318\r\n <a@example.test>", "a@example.test\n"]) {
+    assert.equal(email.emailConfiguration({ ...environment, TRANSACTIONAL_EMAIL_FROM: from }).mode, "manual_setup");
+  }
+});
+
 test("Release 1 migration is transactional, rerunnable, private, and service-only", () => {
   const sql = read("supabase/release-1-lead-automation.sql");
   assert.match(sql, /\bbegin;/i);
