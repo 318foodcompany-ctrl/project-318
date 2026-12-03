@@ -2,14 +2,23 @@
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function validSender(value) {
+  if (/[\x00-\x1f\x7f]/u.test(value)) return false;
+  const sender = value.trim();
+  const named = /^(?:"[^"\\]+"|[^",;<>@\\]+)\s*<([^<>]+)>$/u.exec(sender);
+  const address = named ? named[1] : sender;
+  return !/[<>,;:"\\]/u.test(address) && EMAIL_PATTERN.test(address);
+}
+
 function emailConfiguration(environment = process.env) {
   const provider = String(environment.TRANSACTIONAL_EMAIL_PROVIDER || "").trim().toLowerCase();
-  const from = String(environment.TRANSACTIONAL_EMAIL_FROM || "").trim();
+  const sender = String(environment.TRANSACTIONAL_EMAIL_FROM || "");
+  const from = sender.trim();
   const apiKey = String(environment.RESEND_API_KEY || "").trim();
   const production = String(environment.VERCEL_ENV || environment.NODE_ENV || "").toLowerCase() === "production";
 
   if (provider === "test" && !production) return { mode: "test", provider: "test", from: from || "test@invalid.local" };
-  if (provider === "resend" && apiKey && EMAIL_PATTERN.test(from)) {
+  if (provider === "resend" && apiKey && validSender(sender)) {
     return { mode: "send", provider: "resend", from, apiKey };
   }
   return { mode: "manual_setup", provider: provider || "unconfigured", from };
