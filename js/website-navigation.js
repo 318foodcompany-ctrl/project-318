@@ -34,10 +34,29 @@
     };
   }
 
+  // The catering website remains the primary destination. Online pizza orders
+  // use the existing ordering site, independently of owner-managed menu settings.
+  const orderOnlineUrl = "https://www.318pizza.com/";
+  const menuSelector = ".topbar .links, .cin-nav nav, .cin-mobile-nav, [data-website-menu]";
+
+  function addOrderOnlineLink(menu) {
+    if (menu.querySelector("a[data-order-online]")) return;
+    const link = win.document.createElement("a");
+    link.href = orderOnlineUrl;
+    link.textContent = "Order Online";
+    link.setAttribute("data-order-online", "");
+    const fixed = [...menu.children].find(el => el.matches('a[href^="tel:"], a[href$="quote-builder.html"]'));
+    menu.insertBefore(link, fixed || null);
+  }
+
+  function ensureOrderOnlineLinks() {
+    win.document.querySelectorAll(menuSelector).forEach(addOrderOnlineLink);
+  }
+
   function show(links) {
     if (!links) return;
     const doc = win.document;
-    const headerMenus = doc.querySelectorAll(".topbar .links, .cin-nav nav, .cin-mobile-nav, [data-website-menu]");
+    const headerMenus = doc.querySelectorAll(menuSelector);
     if (!headerMenus.length) return;
     const stylesheet = doc.createElement("link");
     stylesheet.rel = "stylesheet";
@@ -54,6 +73,7 @@
       });
       const fixed = [...menu.children].filter(el => el.matches('a[href^="tel:"], a[href$="quote-builder.html"]'));
       menu.replaceChildren(...anchors, ...fixed);
+      addOrderOnlineLink(menu);
       menu.classList.add("managed-navigation");
       if (menu.hasAttribute("data-website-menu")) menu.hidden = false;
       if (menu.tagName !== "NAV") menu.setAttribute("role", "navigation");
@@ -83,6 +103,7 @@
 
   win.Project318Navigation = { key, pages, starter, limit, validate, read };
   const script = win.document.currentScript;
+  if (script?.hasAttribute("data-use-settings") || script?.hasAttribute("data-public-menu")) ensureOrderOnlineLinks();
   if (script?.hasAttribute("data-use-settings")) {
     if (win.websiteSettings) apply(win.websiteSettings[key]);
     else win.document.addEventListener("website-settings-ready", e => apply(e.detail?.[key]), { once: true });
