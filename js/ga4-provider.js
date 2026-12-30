@@ -88,7 +88,9 @@
         if (eventId) deliveredEventIds.delete(eventId);
         return false;
       }
-      win.gtag("event", detail.event, cleanParameters(detail));
+      // Keep the existing internal event name for other tracking providers.
+      const eventName = detail.event === "quote_submitted" ? "generate_lead" : detail.event;
+      win.gtag("event", eventName, cleanParameters(detail));
       return true;
     }
 
