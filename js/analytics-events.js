@@ -29,6 +29,11 @@
 
   function linkKind(anchor) {
     const href = safeText(anchor && anchor.getAttribute ? anchor.getAttribute("href") : "", 1000).toLowerCase();
+    try {
+      const url = new URL(anchor.href);
+      if (["http:", "https:"].includes(url.protocol) &&
+          ["318pizza.com", "www.318pizza.com"].includes(url.hostname)) return "order_online_click";
+    } catch { /* Ignore links without an absolute destination. */ }
     if (href.startsWith("tel:")) return "phone_click";
     if (href.startsWith("mailto:")) return "email_click";
     if (/\.(pdf|docx?|xlsx?)(\?|#|$)/.test(href)) return "file_download";
@@ -91,10 +96,11 @@
       const anchor = event.target.closest("a[href]");
       if (!anchor) return;
       const href = anchor.getAttribute("href") || "";
-      const isTrackedCta = anchor.matches(".btn, [data-analytics-event]") || href.startsWith("tel:") || href.startsWith("mailto:") || /\.(pdf|docx?|xlsx?)(\?|#|$)/i.test(href) || href.includes("maps.google") || href.includes("google.com/maps");
+      const kind = linkKind(anchor);
+      const isTrackedCta = kind === "order_online_click" || anchor.matches(".btn, [data-analytics-event]") || href.startsWith("tel:") || href.startsWith("mailto:") || /\.(pdf|docx?|xlsx?)(\?|#|$)/i.test(href) || href.includes("maps.google") || href.includes("google.com/maps");
       if (!isTrackedCta) return;
       const customEvent = anchor.dataset.analyticsEvent;
-      track(customEvent || linkKind(anchor), {
+      track(customEvent || kind, {
         link_text: safeText(anchor.textContent || anchor.getAttribute("aria-label"), 120),
         link_url: linkDestination(href, win.location.href),
         location: safeText(anchor.dataset.analyticsLocation || anchor.closest("header,main,footer")?.tagName || "page", 40).toLowerCase()
