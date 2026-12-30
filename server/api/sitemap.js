@@ -1,5 +1,6 @@
 "use strict";
 const STATIC_PATHS=[
+  ["/wedding-catering.html","monthly","0.8"],["/school-catering.html","monthly","0.8"],["/church-catering.html","monthly","0.8"],["/private-event-catering.html","monthly","0.8"],
   ["/","weekly","1.0"],["/catering.html","weekly","0.9"],["/corporate.html","weekly","0.9"],["/quote-builder.html","weekly","0.9"],["/about.html","monthly","0.7"],["/gallery.html","weekly","0.7"],["/event-types.html","weekly","0.8"],["/faq.html","monthly","0.7"],["/contact.html","monthly","0.8"],["/privacy.html","yearly","0.2"],["/blog","weekly","0.8"]
 ];
 function xml(v){return String(v??"").replace(/[<>&'\"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"}[c]));}
