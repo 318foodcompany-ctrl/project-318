@@ -10,4 +10,8 @@
   <url><loc>https://www.318foodco.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.318foodco.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.318foodco.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://www.318foodco.com/wedding-catering.html</loc></url>
+  <url><loc>https://www.318foodco.com/school-catering.html</loc></url>
+  <url><loc>https://www.318foodco.com/church-catering.html</loc></url>
+  <url><loc>https://www.318foodco.com/private-event-catering.html</loc></url>
 </urlset>
