@@ -25,6 +25,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function setHeroWhenAvailable(section, fileName) {
     if (!section || !fileName) return;
     loadRemote(fileName, (url) => {
+      if (section.classList.contains('photo-hero')) {
+        section.style.setProperty('--hero-photo', `url("${url}")`);
+        return;
+      }
       section.style.backgroundImage =
         `linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url("${url}")`;
       section.style.backgroundSize = 'cover';

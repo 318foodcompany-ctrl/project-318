@@ -14,11 +14,11 @@ function validatePhoto(file) {
 
 const photos = [
   { id: "hero", title: "Homepage Hero", file: "hero.jpg", description: "Main homepage background image." },
-  { id: "aboutHero", title: "About Hero", file: "about-hero.jpg", description: "Top banner image for the About page." },
+  { id: "aboutHero", title: "About Hero", file: "about-hero-photo.jpg", description: "Landscape photo for the About banner. Choose a photo without text or graphics." },
   { id: "about", title: "About Section", file: "about.jpg", description: "Main story image on the About page and homepage About section." },
-  { id: "corporateHero", title: "Corporate Hero", file: "corporate-hero.jpg", description: "Top banner image for the Corporate Catering page." },
+  { id: "corporateHero", title: "Corporate Hero", file: "corporate-hero-photo.jpg", description: "Landscape photo for the Corporate Catering banner. Choose a photo without text or graphics." },
   { id: "corporateSection", title: "Corporate Section", file: "corporate-section.jpg", description: "Main image beside the Corporate Catering section text." },
-  { id: "cateringHero", title: "Catering Hero", file: "catering-hero.jpg", description: "Top banner image for the Catering page." },
+  { id: "cateringHero", title: "Catering Hero", file: "catering-hero-photo.jpg", description: "Landscape photo for the Catering banner. Choose a photo without text or graphics." },
   { id: "taco", title: "Taco Bar", file: "menu-taco.jpg", description: "Taco Bar package image." },
   { id: "fajita", title: "Fajita Bar", file: "menu-fajita.jpg", description: "Fajita Bar package image." },
   { id: "bbq", title: "BBQ Bar", file: "menu-bbq.jpg", description: "BBQ Bar package image." },
